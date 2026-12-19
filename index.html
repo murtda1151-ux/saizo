@@ -1,35 +1,145 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>ThesisForge AI</title>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>ThesisForge AI | مساحة البحث</title>
 <style>
-:root{--bg:#0b1220;--p:#142137;--l:#2a3b55;--t:#edf3fc;--m:#a8b7cc;--a:#68e2bd;--b:#8ab7ff}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#182a42 0,transparent 40%),var(--bg);color:var(--t);font-family:system-ui,Tahoma,Arial}header{padding:16px max(14px,calc((100% - 1150px)/2));border-bottom:1px solid var(--l);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.logo{font-size:21px;font-weight:850}.logo b{color:var(--a)}.muted{color:var(--m);font-size:12px;line-height:1.8}.wrap{max-width:1150px;margin:18px auto;padding:0 13px 35px;display:grid;grid-template-columns:250px 1fr;gap:14px}.panel{background:linear-gradient(160deg,#142137,#101a2b);border:1px solid var(--l);border-radius:15px;padding:15px;min-width:0}h2{font-size:16px;margin:0 0 12px}h3{font-size:14px;margin:16px 0 8px}label{display:block;color:var(--m);font-size:12px;margin:11px 0 5px}input,select,textarea{width:100%;background:#0b1525;border:1px solid var(--l);color:var(--t);border-radius:9px;padding:10px;font:inherit;font-size:14px}textarea{min-height:250px;line-height:1.9;resize:vertical}button{border:1px solid transparent;border-radius:9px;padding:10px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.primary{background:var(--a);color:#082018}.secondary{background:#263953;color:var(--t);border-color:#3a506d}.ghost{background:transparent;color:var(--m);border-color:var(--l)}button:disabled{opacity:.5}.nav{display:grid;gap:7px}.nav button,.chapter{background:#0d192a;color:var(--t);border:1px solid var(--l);text-align:right}.nav button.active,.chapter.active{border-color:var(--a);background:#163044}.view{display:none}.view.active{display:block}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}.stat,.result{background:#0c1727;border:1px solid var(--l);padding:12px;border-radius:11px}.stat strong{display:block;color:var(--a);font-size:21px}.chapters{display:grid;gap:7px}.status{font-size:12px;color:var(--a);min-height:20px;margin-top:8px}.notice{border:1px solid #46536a;background:#14243a;padding:10px;border-radius:10px;font-size:12px;line-height:1.8;margin-top:12px}.result{margin:9px 0}.result p{font-size:13px;line-height:1.7}.result a{color:var(--b);overflow-wrap:anywhere}.tag{font-size:11px;color:var(--a)}@media(max-width:760px){.wrap{grid-template-columns:1fr}.cards{grid-template-columns:repeat(3,1fr)}}@media(max-width:420px){.cards{grid-template-columns:1fr 1fr}}
-</style></head><body>
-<header><div><div class="logo">ThesisForge <b>AI</b></div><div class="muted">مساحة بحث علمي ومراجع ومحرر أكاديمي</div></div><div class="row" style="flex:0 1 auto"><button class="secondary" id="saveAll">حفظ المشروع</button><button class="ghost" id="exportTxt">تصدير البحث</button></div></header>
-<div class="wrap"><aside class="panel"><h2>مشروعي البحثي</h2><label>عنوان البحث</label><input id="title" value="Uniform Convergence and Dini’s Theorem for Sequences of Continuous Functions"><label>التخصص</label><select id="field"><option>الرياضيات</option><option>علوم الحاسوب</option><option>الهندسة</option><option>الاقتصاد</option><option>أخرى</option></select><label>لغة البحث</label><select id="lang"><option>English</option><option>العربية</option><option>عربي وإنجليزي</option></select><h3>أقسام المنصة</h3><div class="nav"><button class="active" data-view="home">نظرة عامة</button><button data-view="edit">محرر الفصول</button><button data-view="search">البحث عن مراجع</button><button data-view="refs">مكتبتي المرجعية</button></div><div class="notice"><b>شفافية:</b> هذا الإصدار مجاني ولا يحتاج مفتاح API. البحث يعمل عبر Crossref عند توفر الإنترنت. لا يوجد نموذج توليد نصوص ذكي مربوط حالياً.</div><div class="status" id="globalStatus"></div></aside>
-<main class="panel">
-<section class="view active" id="home"><h2>لوحة البحث</h2><p class="muted">نظّم الفصول، وابحث عن دراسات منشورة، واحفظ المراجع في مكتبتك. راجع كل مصدر قبل الاستشهاد به.</p><div class="cards"><div class="stat"><strong>10</strong><span class="muted">فصول مقترحة</span></div><div class="stat"><strong id="words">0</strong><span class="muted">كلمات مكتوبة</span></div><div class="stat"><strong id="nrefs">0</strong><span class="muted">مراجع محفوظة</span></div></div><h3>خطة البحث</h3><div class="chapters" id="homeChapters"></div><div class="row" style="margin-top:12px"><button class="primary" id="openEdit">محرر الفصول</button><button class="secondary" id="openSearch">البحث عن مصادر</button></div></section>
-<section class="view" id="edit"><h2>محرر الفصول</h2><label>اختر الفصل</label><select id="chapter"></select><label>محتوى الفصل</label><textarea id="body" placeholder="اكتب محتوى الفصل هنا..."></textarea><div class="row" style="margin-top:9px"><button class="primary" id="saveChapter">حفظ الفصل</button><button class="secondary" id="clearChapter">مسح النص</button><button class="ghost" id="downloadChapter">تنزيل الفصل</button></div><p class="muted">الحفظ محلي في هذا المتصفح. نزّل نسخة احتياطية بانتظام.</p><div class="status" id="editStatus"></div></section>
-<section class="view" id="search"><h2>البحث عن مراجع علمية</h2><p class="muted">يبحث في بيانات Crossref عن مقالات وكتب ومواد منشورة. قد لا يتوفر النص الكامل لكل نتيجة.</p><label>عبارة البحث</label><input id="query" value="Dini theorem uniform convergence continuous functions"><div class="row" style="margin-top:9px"><button class="primary" id="searchBtn">ابحث الآن</button><select id="limit"><option>5</option><option selected>10</option><option>20</option></select></div><div class="status" id="searchStatus"></div><div id="results"></div></section>
-<section class="view" id="refs"><div class="row"><h2>مكتبتي المرجعية</h2><button class="secondary" id="exportRefs">تصدير المراجع</button></div><div id="refList"></div></section>
-</main></div>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#17253b;--line:#2a3a54;--text:#eef4ff;--muted:#9eb0ca;--accent:#6ee7c2;--blue:#8bb8ff;--danger:#ff8e9b}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(145deg,#0b1220,#101b2d);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+header{padding:20px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-size:22px;font-weight:800}.brand span{color:var(--accent)}header small,.muted{color:var(--muted);font-size:12px;line-height:1.8}
+main{max-width:1150px;margin:20px auto;padding:0 14px 36px;display:grid;grid-template-columns:290px 1fr;gap:16px}
+.panel{background:rgba(18,29,48,.97);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 12px 35px #0002;min-width:0}
+h2{font-size:16px;margin:0 0 14px}
+label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px}
+input,select,textarea{width:100%;background:#0d1728;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit;font-size:14px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+button{border:0;border-radius:10px;padding:10px 13px;font:inherit;font-weight:700;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
+.primary{background:var(--accent);color:#082018}.secondary{background:#263954;color:var(--text);border:1px solid var(--line)}
+.danger{background:#452632;color:#ffdce1;border:1px solid #70404b}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chapters{display:flex;flex-direction:column;gap:7px;margin-top:12px}
+.chapter{display:flex;align-items:center;gap:6px;background:#0e192a;border:1px solid var(--line);border-radius:10px;padding:5px}
+.chapter button{background:transparent;color:var(--text);font-weight:500;text-align:right;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chapter.active{border-color:var(--accent);background:#173044}
+.chapter .mini{padding:7px 9px;color:var(--muted);font-size:12px}
+.editor-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+#editor{min-height:320px;line-height:1.9;resize:vertical}
+.status{font-size:12px;color:var(--accent);min-height:18px;margin-top:8px}
+.notice{border:1px solid #39516d;background:#10243a;padding:12px;border-radius:12px;color:#c8d8ed;font-size:12px;line-height:1.8;margin-top:14px}
+.results{display:grid;gap:9px;margin-top:12px}
+.result{border:1px solid var(--line);background:#0e192a;border-radius:12px;padding:11px}
+.result strong{display:block;line-height:1.7;font-size:13px}
+.result p{font-size:12px;color:var(--muted);line-height:1.8;margin:6px 0}
+.result a{color:var(--blue);font-size:12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.badge{font-size:11px;color:var(--accent);border:1px solid #35675b;padding:3px 7px;border-radius:20px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:0 12px 22px}
+@media(max-width:760px){main{grid-template-columns:1fr;margin-top:12px}.panel{padding:13px}#editor{min-height:250px}.chapters{display:grid;grid-template-columns:1fr 1fr}.chapter{min-width:0}.chapter .mini{padding:6px}}
+</style>
+</head>
+<body>
+<header>
+ <div><div class="brand">ThesisForge <span>AI</span></div><small>مساحة مرنة لتنظيم وكتابة البحوث الأكاديمية</small></div>
+ <div class="muted">نسخة تجريبية تعمل من المتصفح</div>
+</header>
+<main>
+ <aside class="panel">
+  <h2>بيانات البحث</h2>
+  <label for="title">عنوان البحث</label><input id="title" placeholder="اكتب عنوان البحث">
+  <label for="field">التخصص</label>
+  <input id="field" list="fields" placeholder="مثلاً: رياضيات، طب، هندسة، قانون...">
+  <datalist id="fields"><option>الرياضيات</option><option>علوم الحاسوب</option><option>الطب</option><option>الهندسة</option><option>الاقتصاد</option><option>القانون</option><option>التربية</option><option>العلوم</option><option>الآداب</option></datalist>
+  <label for="lang">لغة البحث</label><select id="lang"><option>العربية</option><option>English</option><option>عربي وإنجليزي</option></select>
+  <div class="actions"><button class="primary" id="save">حفظ المشروع</button><button class="secondary" id="export">تصدير TXT</button></div>
+  <div class="status" id="saveStatus"></div>
+  <div class="notice">يُحفظ المشروع محلياً في هذا المتصفح فقط. صدّر نسخة احتياطية بانتظام. هذه النسخة لا تحتوي بعد على مولّد نصوص بالذكاء الاصطناعي.</div>
+  <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+  <h2>البحث عن المصادر</h2>
+  <label for="query">موضوع أو كلمات البحث</label><input id="query" placeholder="اكتب كلمات مفتاحية">
+  <div class="actions">
+   <button class="primary" id="crossref">بحث Crossref</button>
+   <button class="secondary" id="openalex">بحث OpenAlex</button>
+   <button class="secondary" id="scholar">فتح Google Scholar</button>
+  </div>
+  <p class="muted">Crossref وOpenAlex يعرضان بيانات المراجع المتاحة عبر واجهاتهما العامة. Google Scholar يفتح نتائج البحث في موقعه؛ لا توجد هنا عملية سحب آلي لنتائجه.</p>
+  <div class="status" id="refStatus"></div>
+  <div class="results" id="results"></div>
+ </aside>
+ <section class="panel">
+  <div class="editor-head"><h2 style="margin:0">هيكل البحث ومحرر الفصول</h2><span class="muted" id="wordCount">0 كلمة</span></div>
+  <p class="muted">حدد عدد الفصول، غيّر أسماءها، ورتّبها كما يناسب خطة بحثك.</p>
+  <div class="actions">
+   <button class="primary" id="addChapter">+ إضافة فصل</button>
+   <button class="secondary" id="renameChapter">تغيير اسم الفصل</button>
+   <button class="secondary" id="moveUp">↑ للأعلى</button>
+   <button class="secondary" id="moveDown">↓ للأسفل</button>
+   <button class="danger" id="deleteChapter">حذف الفصل</button>
+  </div>
+  <div class="chapters" id="chapters"></div>
+  <label for="editor">محتوى الفصل المحدد</label>
+  <textarea id="editor" placeholder="اكتب محتوى هذا الفصل هنا..."></textarea>
+  <div class="actions"><button class="primary" id="saveChapter">حفظ الفصل</button><button class="secondary" id="clear">مسح المحرر</button></div>
+  <div class="status" id="chapterStatus"></div>
+ </section>
+</main>
+<footer>ThesisForge AI · أداة تنظيم وكتابة أولية، ويجب مراجعة المعلومات والمراجع مع المشرف الأكاديمي.</footer>
 <script>
-const names=["Abstract","Introduction","Preliminaries and Basic Definitions","Pointwise and Uniform Convergence","Properties of Uniform Convergence","Dini’s Theorem","Proof of Dini’s Theorem","Applications and Examples","Conclusion","References"];
-let texts=Array(10).fill(""),refs=[],active=0;const $=x=>document.getElementById(x);
-function count(s){return(s.trim().match(/\\S+/g)||[]).length}
-function view(id){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("active",x.dataset.view===id))}
-document.querySelectorAll("[data-view]").forEach(x=>x.onclick=()=>view(x.dataset.view));
-function render(){ $("chapter").innerHTML=names.map((n,i)=>`<option value="${i}">${i+1}. ${n}</option>`).join("");$("homeChapters").innerHTML=names.map((n,i)=>`<button class="chapter" data-c="${i}">${i+1}. ${n} <span class="tag">${count(texts[i])} كلمة</span></button>`).join("");document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>open(+b.dataset.c));$("nrefs").textContent=refs.length;$("words").textContent=texts.reduce((a,t)=>a+count(t),0);renderRefs()}
-function open(i){texts[active]=$("body").value;active=i;$("chapter").value=i;$("body").value=texts[i]||""}
-$("chapter").onchange=e=>open(+e.target.value);$("body").oninput=()=>{texts[active]=$("body").value;$("words").textContent=texts.reduce((a,t)=>a+count(t),0)};
-function save(){texts[active]=$("body").value;localStorage.setItem("tf-project",JSON.stringify({title:$("title").value,field:$("field").value,lang:$("lang").value,texts,refs}));$("globalStatus").textContent="تم حفظ المشروع على هذا الجهاز.";render()}
-$("saveAll").onclick=save;$("saveChapter").onclick=()=>{save();$("editStatus").textContent="تم حفظ الفصل."};
-$("clearChapter").onclick=()=>{if(confirm("مسح محتوى الفصل؟")){$("body").value="";texts[active]="";render()}};
-$("openEdit").onclick=()=>{view("edit");open(active)};$("openSearch").onclick=()=>view("search");
-function dl(name,data,type){let u=URL.createObjectURL(new Blob([data],{type})),a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-function full(){texts[active]=$("body").value;return "Title: "+$("title").value+"\\nField: "+$("field").value+"\\nLanguage: "+$("lang").value+"\\n\\n"+names.map((n,i)=>n+"\\n"+texts[i]).join("\\n\\n")}
-$("exportTxt").onclick=()=>dl("ThesisForge-Research.txt",full(),"text/plain;charset=utf-8");$("downloadChapter").onclick=()=>dl("Chapter-"+(active+1)+".txt",names[active]+"\\n\\n"+$("body").value,"text/plain;charset=utf-8");
-function renderRefs(){$("refList").innerHTML=refs.length?refs.map((r,i)=>`<div class="result"><b>${esc(r.title)}</b><p>${esc(r.citation)}</p><a href="${esc(r.url)}" target="_blank" rel="noopener">فتح المصدر</a><p><button class="ghost" data-r="${i}">حذف</button></p></div>`).join(""):'<p class="muted">لم تحفظ مراجع بعد. ابحث عن مصادر واحفظ المناسب منها.</p>';document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{refs.splice(+b.dataset.r,1);save()})}
-function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-$("exportRefs").onclick=()=>dl("References.txt",refs.map((r,i)=>(i+1)+". "+r.citation+"\\n"+r.url).join("\\n\\n"),"text/plain;charset=utf-8");
-$("searchBtn").onclick=async()=>{let q=$("query").value.trim();if(!q){$("searchStatus").textContent="اكتب عبارة البحث.";return}$("searchBtn").disabled=true;$("searchStatus").textContent="جارٍ البحث...";$("results").innerHTML="";try{let u="https://api.crossref.org/works?query="+encodeURIComponent(q)+"&rows="+$("limit").value+"&select=DOI,title,author,published,created,container-title,URL";let response=await fetch(u);if(!response.ok)throw Error();let items=(await response.json()).message.items||[];if(!items.length)$("results").textContent="لا توجد نتائج.";items.forEach(it=>{let title=it.title?.[0]||"عنوان غير متاح",year=it.published?.["date-parts"]?.[0]?.[0]||it.created?.["date-parts"]?.[0]?.[0]||"دون سنة",authors=(it.author||[]).slice(0,4).map(a=>[a.family,a.given].filter(Boolean).join(", ")).join("; ")||"المؤلف غير محدد",cite=`${authors} (${year}). ${it["container-title"]?.[0]||"بيانات النشر غير متاحة"}. DOI: ${it.DOI||"غير متاح"}`,url=it.URL||(it.DOI?"https://doi.org/"+it.DOI:"#");let d=document.createElement("div");d.className="result";let b=document.createElement("b");b.textContent=title;let p=document.createElement("p");p.textContent=cite;let a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";a.textContent="فتح المصدر";let btn=document.createElement("button");btn.className="secondary";btn.textContent="حفظ المرجع";btn.onclick=()=>{if(refs.some(r=>r.doi&&r.doi===it.DOI))return;$("searchStatus").textContent="تم حفظ المرجع.";refs.push({title,citation:cite,url,doi:it.DOI||""});save();btn.textContent="تم الحفظ";btn.disabled=true};d.append(b,p,a,document.createElement("br"),btn);$("results").append(d)});$("searchStatus").textContent="اكتمل البحث. تحقق من كل مرجع قبل إدراجه في بحثك."}catch(e){$("searchStatus").textContent="تعذر الاتصال بـCrossref. تحقق من الإنترنت وأعد المحاولة."}finally{$("searchBtn").disabled=false}};
-try{let d=JSON.parse(localStorage.getItem("tf-project")||"null");if(d){$("title").value=d.title||$("title").value;$("field").value=d.field||"الرياضيات";$("lang").value=d.lang||"English";texts=d.texts||texts;refs=d.refs||[]}}catch(e){}render();open(0);
-</script></body></html>
+const $=id=>document.getElementById(id);
+let chapters=[{name:"المقدمة",content:""},{name:"الفصل الأول",content:""},{name:"الفصل الثاني",content:""},{name:"النتائج والاستنتاجات",content:""},{name:"المصادر",content:""}];
+let active=0;
+function syncEditor(){if(chapters[active])chapters[active].content=$("editor").value;}
+function countWords(){let n=$("editor").value.trim().split(/\s+/).filter(Boolean).length;$("wordCount").textContent=n+" كلمة";}
+function renderChapters(){
+ const box=$("chapters");box.innerHTML="";
+ chapters.forEach((c,i)=>{const wrap=document.createElement("div");wrap.className="chapter"+(i===active?" active":"");
+ const b=document.createElement("button");b.textContent=(i+1)+". "+c.name;b.onclick=()=>{syncEditor();active=i;$("editor").value=c.content;renderChapters();countWords();$("chapterStatus").textContent="";};
+ wrap.appendChild(b);box.appendChild(wrap);});
+}
+function saveProject(show=true){
+ syncEditor();const data={title:$("title").value,field:$("field").value,lang:$("lang").value,chapters};
+ localStorage.setItem("thesisforge-project-v2",JSON.stringify(data));
+ if(show)$("saveStatus").textContent="تم حفظ المشروع على هذا الجهاز.";
+}
+function loadProject(){
+ try{const raw=localStorage.getItem("thesisforge-project-v2");if(raw){const d=JSON.parse(raw);$("title").value=d.title||"";$("field").value=d.field||"";$("lang").value=d.lang||"العربية";if(Array.isArray(d.chapters)&&d.chapters.length)chapters=d.chapters;}}
+ catch(e){$("saveStatus").textContent="تعذر تحميل الحفظ السابق.";}
+ $("editor").value=chapters[active]?.content||"";renderChapters();countWords();
+}
+$("save").onclick=()=>saveProject();
+$("saveChapter").onclick=()=>{saveProject(false);$("chapterStatus").textContent="تم حفظ الفصل.";};
+$("editor").addEventListener("input",()=>{syncEditor();countWords();});
+$("clear").onclick=()=>{$("editor").value="";syncEditor();countWords();};
+$("addChapter").onclick=()=>{syncEditor();let name=prompt("اكتب اسم الفصل الجديد:","فصل جديد");if(name===null)return;name=name.trim();if(!name)return;chapters.push({name,content:""});active=chapters.length-1;$("editor").value="";renderChapters();countWords();saveProject(false);};
+$("renameChapter").onclick=()=>{let c=chapters[active];if(!c)return;let name=prompt("اكتب الاسم الجديد للفصل:",c.name);if(name===null)return;name=name.trim();if(!name)return;c.name=name;renderChapters();saveProject(false);};
+$("deleteChapter").onclick=()=>{if(chapters.length<=1){alert("يجب أن يبقى فصل واحد على الأقل.");return;}if(!confirm("تحذف الفصل المحدد ومحتواه؟"))return;chapters.splice(active,1);active=Math.max(0,active-1);$("editor").value=chapters[active].content;renderChapters();countWords();saveProject(false);};
+function move(delta){let to=active+delta;if(to<0||to>=chapters.length)return;syncEditor();[chapters[active],chapters[to]]=[chapters[to],chapters[active]];active=to;$("editor").value=chapters[active].content;renderChapters();saveProject(false);}
+$("moveUp").onclick=()=>move(-1);$("moveDown").onclick=()=>move(1);
+$("export").onclick=()=>{syncEditor();let lines=["عنوان البحث: "+$("title").value,"التخصص: "+$("field").value,"اللغة: "+$("lang").value,""];chapters.forEach((c,i)=>lines.push("الفصل "+(i+1)+": "+c.name,c.content||"",""));let blob=new Blob(["\ufeff"+lines.join("\n")],{type:"text/plain;charset=utf-8"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="ThesisForge-research.txt";a.click();URL.revokeObjectURL(a.href);};
+function scholarSearch(){let q=$("query").value.trim()||$("title").value.trim();if(!q){alert("اكتب موضوع البحث أولاً.");return;}window.open("https://scholar.google.com/scholar?q="+encodeURIComponent(q),"_blank","noopener");}
+$("scholar").onclick=scholarSearch;
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function showResults(items,label){let box=$("results");box.innerHTML="";if(!items.length){box.textContent="لم تظهر نتائج. جرّب كلمات أخرى.";return;}
+ items.forEach(it=>{let d=document.createElement("div");d.className="result";d.innerHTML="<strong>"+esc(it.title||"عنوان غير متوفر")+"</strong><p>"+esc(it.authors||"المؤلف غير متوفر")+" · "+esc(it.year||"السنة غير متوفرة")+" · "+esc(it.source||"")+"</p>"+(it.doi?'<a target="_blank" rel="noopener" href="https://doi.org/'+encodeURIComponent(it.doi)+'">فتح DOI</a>':it.url?'<a target="_blank" rel="noopener" href="'+esc(it.url)+'">فتح المصدر</a>':"");box.appendChild(d);});
+}
+async function searchCrossref(){
+ let q=$("query").value.trim()||$("title").value.trim();if(!q){alert("اكتب موضوع البحث أولاً.");return;}
+ $("refStatus").textContent="جارٍ البحث...";$("results").innerHTML="";
+ try{let r=await fetch("https://api.crossref.org/works?query="+encodeURIComponent(q)+"&rows=8");if(!r.ok)throw Error();let j=await r.json();let items=(j.message.items||[]).map(x=>({title:x.title?.[0],authors:x.author?.map(a=>[a.given,a.family].filter(Boolean).join(" ")).join(", "),year:x.published?.["date-parts"]?.[0]?.[0],source:x["container-title"]?.[0],doi:x.DOI}));showResults(items,"Crossref");$("refStatus").textContent="نتائج Crossref: "+items.length;}
+ catch(e){$("refStatus").textContent="تعذر الاتصال بـ Crossref. تحقق من الإنترنت وحاول مجدداً.";}
+}
+async function searchOpenAlex(){
+ let q=$("query").value.trim()||$("title").value.trim();if(!q){alert("اكتب موضوع البحث أولاً.");return;}
+ $("refStatus").textContent="جارٍ البحث...";$("results").innerHTML="";
+ try{let r=await fetch("https://api.openalex.org/works?search="+encodeURIComponent(q)+"&per-page=8");if(!r.ok)throw Error();let j=await r.json();let items=(j.results||[]).map(x=>({title:x.title,authors:x.authorships?.slice(0,4).map(a=>a.author?.display_name).filter(Boolean).join(", "),year:x.publication_year,source:x.primary_location?.source?.display_name,doi:x.doi?x.doi.replace("https://doi.org/",""):"",url:x.id}));showResults(items,"OpenAlex");$("refStatus").textContent="نتائج OpenAlex: "+items.length;}
+ catch(e){$("refStatus").textContent="تعذر الاتصال بـ OpenAlex. تحقق من الإنترنت وحاول مجدداً.";}
+}
+$("crossref").onclick=searchCrossref;$("openalex").onclick=searchOpenAlex;
+loadProject();
+</script>
+</body>
+</html>
