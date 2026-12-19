@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ThesisForge AI | مساحة البحث</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#17253b;--line:#2a3a54;--text:#eef4ff;--muted:#9eb0ca;--accent:#6ee7c2;--accent2:#8bb8ff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1220,#101b2d);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+header{padding:22px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-size:21px;font-weight:800;letter-spacing:.2px}.brand span{color:var(--accent)}
+header small{display:block;color:var(--muted);font-size:12px;margin-top:5px}
+main{max-width:1100px;margin:22px auto;padding:0 14px 36px;display:grid;grid-template-columns:280px 1fr;gap:16px}
+.panel{background:rgba(18,29,48,.96);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 12px 35px #0002}
+h2{font-size:16px;margin:0 0 14px}label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px}
+input,select,textarea{width:100%;background:#0d1728;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit;font-size:14px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent2)}
+button{border:0;border-radius:10px;padding:11px 14px;font:inherit;font-weight:700;cursor:pointer}
+.primary{background:var(--accent);color:#082018}.secondary{background:#263954;color:var(--text);border:1px solid var(--line)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.muted{color:var(--muted);font-size:12px;line-height:1.8}
+.chapters{display:flex;flex-direction:column;gap:7px}
+.chapter{background:#0e192a;color:var(--text);border:1px solid var(--line);text-align:right;font-weight:500}
+.chapter.active{border-color:var(--accent);background:#173044}
+.editor-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+#editor{min-height:330px;line-height:1.9;resize:vertical}
+.status{font-size:12px;color:var(--accent);min-height:18px;margin-top:8px}
+.notice{border:1px solid #39516d;background:#10243a;padding:12px;border-radius:12px;color:#c8d8ed;font-size:12px;line-height:1.8;margin-top:14px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:0 12px 22px}
+@media(max-width:760px){main{grid-template-columns:1fr;margin-top:14px}.chapters{display:grid;grid-template-columns:1fr 1fr}.panel{padding:14px}header{padding:17px 14px}#editor{min-height:260px}}
+</style>
+</head>
+<body>
+<header>
+  <div><div class="brand">ThesisForge <span>AI</span></div><small>مساحة عمل لتنظيم وكتابة البحث الجامعي</small></div>
+  <div class="muted">نسخة أولية · تعمل من المتصفح</div>
+</header>
+<main>
+  <aside class="panel">
+    <h2>بيانات البحث</h2>
+    <label for="title">عنوان البحث</label>
+    <input id="title" value="Uniform Convergence and Dini’s Theorem for Sequences of Continuous Functions">
+    <label for="field">التخصص</label>
+    <select id="field"><option>الرياضيات</option><option>علوم الحاسوب</option><option>الهندسة</option><option>الاقتصاد</option><option>تخصص آخر</option></select>
+    <label for="lang">لغة البحث</label>
+    <select id="lang"><option>English</option><option>العربية</option><option>عربي وإنجليزي</option></select>
+    <div class="actions"><button class="primary" id="save">حفظ المشروع</button><button class="secondary" id="export">تصدير النص</button></div>
+    <div class="status" id="saveStatus"></div>
+    <div class="notice">الحفظ يتم داخل متصفح هذا الجهاز. لا تمسح بيانات المتصفح قبل تصدير نسخة احتياطية. ميزات الذكاء الاصطناعي والمراجع المباشرة ستُضاف في مرحلة لاحقة بعد اختيار مزوّد الخدمة.</div>
+  </aside>
+  <section class="panel">
+    <div class="editor-head"><h2 style="margin:0">محرر فصول البحث</h2><span class="muted" id="wordCount">0 كلمة</span></div>
+    <div class="chapters" id="chapters"></div>
+    <label for="editor">محتوى الفصل</label>
+    <textarea id="editor" placeholder="اكتب محتوى الفصل هنا..."></textarea>
+    <div class="actions"><button class="primary" id="saveChapter">حفظ الفصل</button><button class="secondary" id="clear">مسح المحرر</button></div>
+    <div class="status" id="chapterStatus"></div>
+  </section>
+</main>
+<footer>ThesisForge AI · أداة تنظيم أولية، وليست بديلاً عن مراجعة المشرف والتحقق من المصادر.</footer>
+<script>
+const sections=[
+"Abstract","Introduction","Preliminaries and Basic Definitions","Pointwise and Uniform Convergence",
+"Properties of Uniform Convergence","Dini’s Theorem","Proof of Dini’s Theorem","Applications and Examples","Conclusion","References"
+];
+let active=0, contents=sections.map(()=> "");
+const $=id=>document.getElementById(id);
+function renderChapters(){
+ const box=$("chapters"); box.innerHTML="";
+ sections.forEach((s,i)=>{const b=document.createElement("button");b.className="chapter"+(i===active?" active":"");b.textContent=(i+1)+". "+s;b.onclick=()=>{contents[active]=$("editor").value;active=i;$("editor").value=contents[i];renderChapters();countWords();$("chapterStatus").textContent="";};box.appendChild(b);});
+}
+function countWords(){const n=$("editor").value.trim().split(/\s+/).filter(Boolean).length;$("wordCount").textContent=n+" كلمة";}
+function save(){contents[active]=$("editor").value;const data={title:$("title").value,field:$("field").value,lang:$("lang").value,contents};localStorage.setItem("thesisforge-project",JSON.stringify(data));$("saveStatus").textContent="تم حفظ المشروع على هذا الجهاز.";$("chapterStatus").textContent="تم حفظ الفصل.";}
+function load(){try{const d=JSON.parse(localStorage.getItem("thesisforge-project")||"null");if(d){$("title").value=d.title||$("title").value;$("field").value=d.field||"الرياضيات";$("lang").value=d.lang||"English";if(Array.isArray(d.contents))contents=sections.map((_,i)=>d.contents[i]||"");}}catch(e){}}
+$("save").onclick=save;$("saveChapter").onclick=save;
+$("clear").onclick=()=>{$("editor").value="";countWords();};
+$("editor").addEventListener("input",()=>{contents[active]=$("editor").value;countWords();});
+$("export").onclick=()=>{contents[active]=$("editor").value;const parts=["Title: "+$("title").value,"Field: "+$("field").value,"Language: "+$("lang").value,"",...sections.flatMap((s,i)=>[s,contents[i]||"", ""])];const blob=new Blob([parts.join("\n")],{type:"text/plain;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="ThesisForge-research.txt";a.click();URL.revokeObjectURL(a.href);};
+load();$("editor").value=contents[0];renderChapters();countWords();
+</script>
+</body>
+</html>
